@@ -3,7 +3,7 @@
   <base target="_blank">
   
   <title>Leena Mathur</title>
-  <link rel="shortcut icon" type="image/jpg" href="/da/favicon.ico"/>
+  <link rel="icon" href="data/favicon.ico">
   
   <meta name="author" content="Leena Mathur">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,9 +30,7 @@
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
           <tr style="padding:10px">
             <td style="padding:1%;width:65%;vertical-align:middle">
-              <p style="text-align:center;margin-bottom:1.3em">
-                <name>Leena Mathur</name>
-              </p>  
+              <h1>Leena Mathur</h1>
               <p>
                 I am a PhD student at Carnegie Mellon University's <a href="https://www.cs.cmu.edu">School of Computer Science</a> (SCS) in the <a href="https://www.lti.cs.cmu.edu/index.html">Language Technologies Institute</a> (LTI). My research focuses on foundations of multimodal <a href="https://arxiv.org/abs/2404.11023">social intelligence</a> in AI systems across embodiments, with applications to support human health and well-being. 
                 
@@ -52,7 +50,16 @@
                 <a href="https://twitter.com/lmathur_">Twitter</a>
               </p>
               <p style="text-align:center;margin-top:0.2em"> Email: lmathur_at_andrew_dot_cmu_dot_edu </p>
-              <p style="text-align:center;margin-top:0.2em"><a href="#research" target="_self">Research</a>&nbsp&nbsp&nbsp&nbsp&nbsp<a href="#teaching" target="_self">Teaching</a>&nbsp&nbsp&nbsp&nbsp&nbsp<a href="#experience" target="_self">Work</a>&nbsp&nbsp&nbsp&nbsp&nbsp<a href="#education" target="_self">Education</a>&nbsp&nbsp&nbsp&nbsp&nbsp<a href="#outreach_service" target="_self">Outreach & Service</a>&nbsp&nbsp&nbsp&nbsp&nbsp<a href="#honors" target="_self">Honors</a>&nbsp&nbsp&nbsp&nbsp&nbsp<a href="#talks" target="_self">Talks</a>&nbsp&nbsp&nbsp&nbsp&nbsp<a href="#misc" target="_self">Robots & Miscellaneous</a></p>
+              <nav class="section-links" aria-label="Page sections">
+                <a href="#research" target="_self">Research</a>
+                <a href="#teaching" target="_self">Teaching</a>
+                <a href="#experience" target="_self">Work</a>
+                <a href="#education" target="_self">Education</a>
+                <a href="#outreach_service" target="_self">Outreach & Service</a>
+                <a href="#honors" target="_self">Honors</a>
+                <a href="#talks" target="_self">Talks</a>
+                <a href="#misc" target="_self">Robots & Miscellaneous</a>
+              </nav>
             </td>
   
             <td style="padding-top:2%;padding-left:3%;width:20%;max-width:30%">
@@ -65,13 +72,12 @@
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
           <tr>
           <td style="padding:10px 0px 0px 10px;width:100%;vertical-align:middle">
-            <heading><b>News</heading>   
+            <h2>News</h2>
           </td>
         </tr>
       </tbody> </table>
 
-      <p style="padding-left:10px;padding-right:20px"> 
-        <ul>
+        <ul class="news-list" aria-label="News updates">
           <li><span style ="color:#1772d0">[Oct 2026]</span>&nbsp;&nbsp;Visiting the University of Michigan to present research at the <a href="https://ai.engin.umich.edu/events/2026-ai-symposium/">Michigan AI Symposium</a>!</li>
           <li><span style ="color:#1772d0">[Oct 2026]</span>&nbsp;&nbsp;Attending <a href="https://colm.cc">COLM</a> to present a <a href="https://arxiv.org/abs/2608.13760v1">paper</a> on reasoning in language models and to co-organize the workshop on <a href="https://learning-situated-interaction.github.io">Learning from Situated and Embodied Interaction</a>. Join us in SF!</li>
           <li><span style ="color:#1772d0">[Aug 2026]</span>&nbsp;&nbsp;&#128221; Our paper <a href="https://arxiv.org/abs/2601.14569">Social Caption: Evaluating Social Understanding in Multimodal Models</a> has been accepted to EMNLP 2026!</li>
@@ -81,308 +87,286 @@
           <li><span style ="color:#1772d0">[May 2025]</span>&nbsp;&nbsp; Joined <a href="https://deepmind.google">Google DeepMind</a> as a student researcher this summer in Mountain View!</li>
           <li><span style ="color:#1772d0">[Apr 2025]</span>&nbsp;&nbsp;Invited talk at University of Pennsylvania (Penn NLP), <i>"Towards Artificial Social Intelligence: Grounded Social Reasoning in Multimodal Models"</i></li>
         </ul>
-    </p>
-
+        <script>
+          const news = document.querySelector('.news-list');
+          const firstFive = Array.from(news.children).slice(0, 5);
+          if (news.children.length > firstFive.length && 'ResizeObserver' in window) {
+            // Measure complete entries because headlines wrap differently at each width.
+            function fitNews() {
+              const first = firstFive[0].getBoundingClientRect();
+              const fifth = firstFive[4].getBoundingClientRect();
+              news.style.maxHeight = Math.ceil(fifth.bottom - first.top) + 'px';
+            }
+            fitNews();
+            const observer = new ResizeObserver(fitNews);
+            firstFive.forEach(entry => observer.observe(entry));
+            news.tabIndex = 0;
+          }
+        </script>
 
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr>
             <td style="padding:10px 0px 10px 10px;width:100%;vertical-align:middle">
-              <heading><h4 id="research"></h4><b>Papers</b></heading> ( * denotes joint first-authors)
+              <h2 id="research">Papers</h2> ( * denotes joint first-authors)
             </td>
           </tr>
         </tbody></table>
 
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-          
-           <tr>
-            <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
-              <div><small>[18]</small></div>
-              <div style="margin-left:5%; margin-right:5%;margin-top:-2.55%;">
-              <papertitle>Public Perceptions and Acceptance of Socially Intelligent AI Agents</papertitle>
-              <br>
-              <b>Leena Mathur</b>, Jenny T. Liang, Vasudha Varadarajan, Jimin Mun, Xuhui Zhou, Jana Schaich Borg, Yonatan Bisk, Louis-Philippe Morency, Maarten Sap
-              <br>
-              <a href = "https://arxiv.org/abs/2605.29938">Pre-Print</a>
-              <br>
-            </div>
-            </td>
-          </tr>
+        <article class="paper">
+          <small>[18]</small>
+          <div>
+            <papertitle>Public Perceptions and Acceptance of Socially Intelligent AI Agents</papertitle>
+            <br>
+            <b>Leena Mathur</b>, Jenny T. Liang, Vasudha Varadarajan, Jimin Mun, Xuhui Zhou, Jana Schaich Borg, Yonatan Bisk, Louis-Philippe Morency, Maarten Sap
+            <br>
+            <a href = "https://arxiv.org/abs/2605.29938">Pre-Print</a>
+            <br>
+          </div>
+        </article>
 
-           <tr>
-            <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
-              <div><small>[17]</small></div>
-              <div style="margin-left:5%; margin-right:5%;margin-top:-2.55%;">
-              <papertitle>Social Caption: Evaluating Social Understanding in Multimodal Models</papertitle>
-              <br>
-              <b>Leena Mathur*</b>, Bhaavanaa Thumu*, Youssouf Kebe*, Louis-Philippe Morency
-              <br>
-              <em>Findings of the Conference on Empirical Methods in Natural Language Processing (EMNLP), 2026</em>
-              <br>
-              <a href = "https://aclanthology.org/2026.findings-emnlp.1613/">Paper</a>
-              <br>
-            </div>
-            </td>
-          </tr>
+        <article class="paper">
+          <small>[17]</small>
+          <div>
+            <papertitle>Social Caption: Evaluating Social Understanding in Multimodal Models</papertitle>
+            <br>
+            <b>Leena Mathur*</b>, Bhaavanaa Thumu*, Youssouf Kebe*, Louis-Philippe Morency
+            <br>
+            <em>Findings of the Conference on Empirical Methods in Natural Language Processing (EMNLP), 2026</em>
+            <br>
+            <a href = "https://aclanthology.org/2026.findings-emnlp.1613/">Paper</a>
+            <br>
+          </div>
+        </article>
 
-           <tr>
-            <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
-              <div><small>[16]</small></div>
-              <div style="margin-left:5%; margin-right:5%;margin-top:-2.55%;">
-              <papertitle>Amplified Does Not Mean Predictive: Reasoning Behaviors in Thinking Models</papertitle>
-              <br>
-              Jean de Dieu Nyandwi, <b>Leena Mathur</b>, Yonatan Bisk, Graham Neubig
-              <br>
-              <em>Conference on Language Modeling (COLM), 2026</em>
-              <br>
-              <a href = "https://openreview.net/pdf?id=dUc1VInnFD">Paper</a>
-              <br>
-            </div>
-            </td>
-          </tr>
-         
-          <tr>
-            <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
-              <div><small>[15]</small></div>
-              <div style="margin-left:5%; margin-right:5%;margin-top:-2.55%;">
-              <papertitle>Social Genome: Grounded Social Reasoning Abilities of Multimodal Models</papertitle>
-              <br>
-              <b>Leena Mathur*</b>, Marian Qian*, Paul Pu Liang, Louis-Philippe Morency
-              <br>
-              <em>Conference on Empirical Methods in Natural Language Processing (EMNLP), 2025</em>
-              <br>
-              <a href = "https://aclanthology.org/2025.emnlp-main.1264/">Paper</a>, <a href="https://cmu-multicomp-lab.github.io/social-genome/">Website</a>
-              <br>
-            </div>
-            </td>
-          </tr>
+        <article class="paper">
+          <small>[16]</small>
+          <div>
+            <papertitle>Amplified Does Not Mean Predictive: Reasoning Behaviors in Thinking Models</papertitle>
+            <br>
+            Jean de Dieu Nyandwi, <b>Leena Mathur</b>, Yonatan Bisk, Graham Neubig
+            <br>
+            <em>Conference on Language Modeling (COLM), 2026</em>
+            <br>
+            <a href = "https://openreview.net/pdf?id=dUc1VInnFD">Paper</a>
+            <br>
+          </div>
+        </article>
 
-          <tr>
-            <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
-              <div><small>[14]</small></div>
-              <div style="margin-left:5%; margin-right:5%;margin-top:-2.55%;">
-              <papertitle>OpenFace 3.0: A Lightweight Multitask System for Comprehensive Facial Behavior Analysis</papertitle>
-              <br>
-              Jiewen Hu, <b>Leena Mathur</b>, Paul Pu Liang, Louis-Philippe Morency
-              <br>
-              <em>IEEE International Conference on Automatic Face and Gesture Recognition (FG), 2025 <span style ="color:#8a22cf">[Oral]</span></em>
-              <br>
-              <a href="https://arxiv.org/abs/2506.02891">Paper</a>, <a href="https://github.com/CMU-MultiComp-Lab/OpenFace-3.0">Repo</a>
-              <br>
-            </div>
-            </td>
-          </tr>
+        <article class="paper">
+          <small>[15]</small>
+          <div>
+            <papertitle>Social Genome: Grounded Social Reasoning Abilities of Multimodal Models</papertitle>
+            <br>
+            <b>Leena Mathur*</b>, Marian Qian*, Paul Pu Liang, Louis-Philippe Morency
+            <br>
+            <em>Conference on Empirical Methods in Natural Language Processing (EMNLP), 2025</em>
+            <br>
+            <a href = "https://aclanthology.org/2025.emnlp-main.1264/">Paper</a>, <a href="https://cmu-multicomp-lab.github.io/social-genome/">Website</a>
+            <br>
+          </div>
+        </article>
 
-          <tr>
-            <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
-              <div><small>[13]</small></div>
-              <div style="margin-left:5%; margin-right:5%;margin-top:-2.55%;">
-              <papertitle>Advancing Social Intelligence in AI Agents: Technical Challenges and Open Questions</papertitle>
-              <br>
-              <b>Leena Mathur</b>, Paul Pu Liang, Louis-Philippe Morency
-              <br>
-              <em>Conference on Empirical Methods in Natural Language Processing (EMNLP), 2024</em>
-              <br>
-              <a href = "https://arxiv.org/abs/2404.11023">Paper</a>, <a href="https://github.com/l-mathur/social-ai">Repo</a>
-              <br>
-            </div>
-            </td>
-          </tr>
+        <article class="paper">
+          <small>[14]</small>
+          <div>
+            <papertitle>OpenFace 3.0: A Lightweight Multitask System for Comprehensive Facial Behavior Analysis</papertitle>
+            <br>
+            Jiewen Hu, <b>Leena Mathur</b>, Paul Pu Liang, Louis-Philippe Morency
+            <br>
+            <em>IEEE International Conference on Automatic Face and Gesture Recognition (FG), 2025 <span style ="color:#8a22cf">[Oral]</span></em>
+            <br>
+            <a href="https://arxiv.org/abs/2506.02891">Paper</a>, <a href="https://github.com/CMU-MultiComp-Lab/OpenFace-3.0">Repo</a>
+            <br>
+          </div>
+        </article>
 
-          <tr>
-            <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
-              <div><small>[12]</small></div>
-              <div style="margin-left:5%; margin-right:5%;margin-top:-2.55%;">
-              <papertitle>HEMM: Holistic Evaluation of Multimodal Foundation Models</papertitle>
-              <!-- <br> -->
-              <br>
-              Paul Pu Liang, Akshay Goindani, Talha Chafekar, <b>Leena Mathur</b>, Haofei Yu, Ruslan Salakhutdinov, Louis-Philippe Morency
-              <br>
-              <em>Conference on Neural Information Processing Systems (NeurIPS), 2024</em>
-              <br>
-              <a href = "https://arxiv.org/abs/2407.03418">Paper</a>
-              <!-- <a>Pre-Print</a> -->
-              <br>
-            </div>
-            </td>
-          </tr>
-          
-          
-          <tr>
-            <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
-              <div><small>[11]</small></div>
-              <div style="margin-left:5%; margin-right:5%;margin-top:-2.55%;">
-              <papertitle>SOTOPIA: Interactive Evaluation for Social Intelligence in Language Agents</papertitle>
-              <!-- <br> -->
-              <br>
-              Xuhui Zhou*, Hao Zhu*, <b>Leena Mathur</b>, Ruohong Zhang, Zhengyang Qi, Haofei Yu, Louis-Philippe Morency, Yonatan Bisk, Daniel Fried, Graham Neubig, Maarten Sap
-              <br>
-              <em>International Conference on Learning Representations (ICLR), 2024 <span style ="color:#8a22cf">[Spotlight]</span></em>
-              <br>
-              <a href = "https://arxiv.org/abs/2310.11667">Paper</a>, <a href="https://www.sotopia.world">Website</a>
-              <!-- <a>Pre-Print</a> -->
-              <br>
-            </div>
-            </td>
-          </tr>
-          
-          
-          <tr>
-            <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
-              <div><small>[10]</small></div>
-              <div style="margin-left:5%; margin-right:5%;margin-top:-2.55%;">
-              <papertitle>Expanding the Role of Affective Phenomena in Multimodal Interaction Research</papertitle>
-              <!-- <br> -->
-              <br>
-              <b>Leena Mathur</b>, Maja J Matarić, Louis-Philippe Morency
-              <br>
-              <em> ACM International Conference on Multimodal Interaction (ICMI), 2023</em>
-              <br>
-              <a href = "https://arxiv.org/abs/2305.10827">Paper</a>
-              <!-- <a>Pre-Print</a> -->
-              <br>
-            </div>
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
-              <div><small>[9]</small></div>
-              <div style="margin-left:5%; margin-right:5%;margin-top:-2.55%;">
-              <papertitle>Difference-Masking: Choosing What to Mask in Continued Pretraining</papertitle>
-              <br>
-              Alex Wilf*, Syeda Akter*, <b>Leena Mathur</b>, Paul Pu Liang, Sheryl Mathew, Mengrou Shou, Eric Nyberg, Louis-Philippe Morency
-              <br>
-              <em> Findings of the Conference on Empirical Methods in Natural Language Processing (EMNLP), 2023 </em>
-              <br>
-              <a href = "https://arxiv.org/abs/2305.14577">Paper</a>
-              <br>
-            </div>
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
-              <div><small>[8]</small></div>
-              <div style="margin-left:5%; margin-right:5%;margin-top:-2.55%;">
-              <papertitle>Towards Intercultural Affect Recognition: Audio-Visual Affect Recognition in the Wild Across Six Cultures</papertitle>
-              <!-- <br> -->
-              <!-- <i>Demonstrated the potential of intercultural affect recognition via unsupervised feature-based domain adaptation</i> -->
-              <br>
-              <b>Leena Mathur</b>, Ralph Adolphs, Maja J Matarić
-              <br>
-              <em>IEEE International Conference on Automatic Face and Gesture Recognition, Workshop on Learning with Few or Without Annotated Face, Body and Gesture Data (FG), 2023 <span style ="color:#8a22cf">[Oral]</span></em>
-              <br>
-              <a href = "https://arxiv.org/abs/2208.00344">Paper</a>
-              <br>
-            </div>
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
-              <div><small>[7]</small></div>
-              <div style="margin-left:5%; margin-right:5%;margin-top:-2.55%;">
-              <papertitle>Student misconceptions of dynamic programming: a replication study</papertitle>
-              <br>
-               Michael Shindler, Natalia Pinpin, Mia Markovic, Frederick Reiber, Jee Hoon Kim, Giles Pierre Nunez Carlos, Mine Dogucu, Mark Hong, Michael Luu, Brian Anderson, Aaron Cote, Matthew Ferland, Palak Jain, Tyler LaBonte, <b>Leena Mathur</b>, Ryan Moreno, Ryan Sakuma
-              <br>
-              <em>Journal of Computer Science Education (CSE Vol. 32, No. 3, 2022)</em>
-              <br>
-             <a href="https://www.ics.uci.edu/~mikes/papers/Student_Misconceptions_Dynamic_Programming.pdf">Paper</a> 
-             </div>
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
-              <div><small>[6]</small></div>
-              <div style="margin-left:5%; margin-right:5%;margin-top:-2.55%;">
-              <papertitle>Affect-Aware Deep Belief Network Representations for Multimodal Unsupervised Deception Detection</papertitle>
-              <br>
-                <b>Leena Mathur</b> and Maja J Matarić
-              <br>
-              <em>IEEE International Conference on Automatic Face and Gesture Recognition (FG), 2021 <span style ="color:#8a22cf">[Long Oral]</span></em>
-              <br>
-             <a href="https://arxiv.org/abs/2108.07897">Paper</a> 
-             </div>
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
-              <div><small>[5]</small></div>
-              <div style="margin-left:5%; margin-right:5%;margin-top:-2.55%;">
-              <papertitle>Modeling User Empathy Elicited by a Robot Storyteller</papertitle>
-              <br>
-              <b>Leena Mathur*</b>, Micol Spitale*, Hao Xi, Jieyun Li, Maja J Matarić
-              <br>
-              <em>International Conference on Affective Computing and Intelligent Interaction (ACII), 2021 <span style ="color:#8a22cf">[Oral]</span></em>
-              <br>
-             <a href="https://arxiv.org/abs/2107.14345">Paper</a>
-             </div> 
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
-              <div><small>[4]</small></div>
-              <div style="margin-left:5%; margin-right:5%;margin-top:-2.55%;">
-              <papertitle>Speech Representations and Phoneme Classification for Preserving the Endangered Language of Ladin </papertitle>
-              <br>
-              Zane Durante*, <b>Leena Mathur*</b>, Eric Ye, Sichong Zhao, Tejas Ramdas, Khalil Iskarous 
-              <br>
-              <em>Interspeech, Workshop on ML in Speech and Language Processing (Interspeech), 2021 </em>
-              <br>
-             <a href="https://arxiv.org/abs/2108.12531">Paper</a> 
-             </div>
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
-              <div><small>[3]</small></div>
-              <div style="margin-left:5%; margin-right:5%;margin-top:-2.55%;">
-              <papertitle>Unsupervised Audio-Visual Subspace Alignment for High-Stakes Deception Detection</papertitle>
-              <br>
-              <b>Leena Mathur</b> and Maja J Matarić
-              <br>
-              <em>IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP), 2021</em>
-              <br>
-             <a href="https://arxiv.org/abs/2102.03673">Paper</a> 
-             </div>
-            </td>
-          </tr>
-      
-            <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
-              <div><small>[2]</small></div>
-              <div style="margin-left:5%; margin-right:5%;margin-top:-2.55%;">
-              <papertitle>Introducing Representations of Facial Affect in Automated Multimodal Deception Detection</papertitle>
-              <br>
-              <b>Leena Mathur</b> and Maja J Matarić
-              <br>
-              <em>ACM International Conference on Multimodal Interaction (ICMI), 2020 <span style ="color:#8a22cf">[Oral, Best Paper Award Nomination (1 of 8 papers)]</span> &#127942;</em>
-              <br>
-             <a href="https://arxiv.org/abs/2008.13369">Paper</a> 
-             </div>
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:10px 20px 10px 10px;width:75%;vertical-align:middle">
-              <div><small>[1]</small></div>
-              <div style="margin-left:5%; margin-right:5%;margin-top:-2.55%;">
-              <papertitle>Month-Long, In-Home Socially Assistive Robot for Children with Diverse Needs</papertitle>
-              <br>
-              Caitlyn Clabaugh, Shomik Jain, Balasubramanian Thiagarajan, Zhonghao Shi, <b>Leena Mathur</b>, Kartik Mahajan, Gisele Ragusa, Maja J Matarić
-              <br>
-              <em>International Symposium on Experimental Robotics (ISER), 2018</em>
-              <br>
-             <a href="https://robotics.usc.edu/publications/media/uploads/pubs/pubdb_1043_6ca51fe2a89d4b86b17bc2819acf48ae.pdf">Paper</a> 
-            </div>
-            </td>
-          </tr>
+        <article class="paper">
+          <small>[13]</small>
+          <div>
+            <papertitle>Advancing Social Intelligence in AI Agents: Technical Challenges and Open Questions</papertitle>
+            <br>
+            <b>Leena Mathur</b>, Paul Pu Liang, Louis-Philippe Morency
+            <br>
+            <em>Conference on Empirical Methods in Natural Language Processing (EMNLP), 2024</em>
+            <br>
+            <a href = "https://arxiv.org/abs/2404.11023">Paper</a>, <a href="https://github.com/l-mathur/social-ai">Repo</a>
+            <br>
+          </div>
+        </article>
 
+        <article class="paper">
+          <small>[12]</small>
+          <div>
+            <papertitle>HEMM: Holistic Evaluation of Multimodal Foundation Models</papertitle>
+            <!-- <br> -->
+            <br>
+            Paul Pu Liang, Akshay Goindani, Talha Chafekar, <b>Leena Mathur</b>, Haofei Yu, Ruslan Salakhutdinov, Louis-Philippe Morency
+            <br>
+            <em>Conference on Neural Information Processing Systems (NeurIPS), 2024</em>
+            <br>
+            <a href = "https://arxiv.org/abs/2407.03418">Paper</a>
+            <!-- <a>Pre-Print</a> -->
+            <br>
+          </div>
+        </article>
 
-         
+        <article class="paper">
+          <small>[11]</small>
+          <div>
+            <papertitle>SOTOPIA: Interactive Evaluation for Social Intelligence in Language Agents</papertitle>
+            <!-- <br> -->
+            <br>
+            Xuhui Zhou*, Hao Zhu*, <b>Leena Mathur</b>, Ruohong Zhang, Zhengyang Qi, Haofei Yu, Louis-Philippe Morency, Yonatan Bisk, Daniel Fried, Graham Neubig, Maarten Sap
+            <br>
+            <em>International Conference on Learning Representations (ICLR), 2024 <span style ="color:#8a22cf">[Spotlight]</span></em>
+            <br>
+            <a href = "https://arxiv.org/abs/2310.11667">Paper</a>, <a href="https://www.sotopia.world">Website</a>
+            <!-- <a>Pre-Print</a> -->
+            <br>
+          </div>
+        </article>
 
-        </tbody></table>
+        <article class="paper">
+          <small>[10]</small>
+          <div>
+            <papertitle>Expanding the Role of Affective Phenomena in Multimodal Interaction Research</papertitle>
+            <!-- <br> -->
+            <br>
+            <b>Leena Mathur</b>, Maja J Matarić, Louis-Philippe Morency
+            <br>
+            <em> ACM International Conference on Multimodal Interaction (ICMI), 2023</em>
+            <br>
+            <a href = "https://arxiv.org/abs/2305.10827">Paper</a>
+            <!-- <a>Pre-Print</a> -->
+            <br>
+          </div>
+        </article>
+
+        <article class="paper">
+          <small>[9]</small>
+          <div>
+            <papertitle>Difference-Masking: Choosing What to Mask in Continued Pretraining</papertitle>
+            <br>
+            Alex Wilf*, Syeda Akter*, <b>Leena Mathur</b>, Paul Pu Liang, Sheryl Mathew, Mengrou Shou, Eric Nyberg, Louis-Philippe Morency
+            <br>
+            <em> Findings of the Conference on Empirical Methods in Natural Language Processing (EMNLP), 2023 </em>
+            <br>
+            <a href = "https://arxiv.org/abs/2305.14577">Paper</a>
+            <br>
+          </div>
+        </article>
+
+        <article class="paper">
+          <small>[8]</small>
+          <div>
+            <papertitle>Towards Intercultural Affect Recognition: Audio-Visual Affect Recognition in the Wild Across Six Cultures</papertitle>
+            <!-- <br> -->
+            <!-- <i>Demonstrated the potential of intercultural affect recognition via unsupervised feature-based domain adaptation</i> -->
+            <br>
+            <b>Leena Mathur</b>, Ralph Adolphs, Maja J Matarić
+            <br>
+            <em>IEEE International Conference on Automatic Face and Gesture Recognition, Workshop on Learning with Few or Without Annotated Face, Body and Gesture Data (FG), 2023 <span style ="color:#8a22cf">[Oral]</span></em>
+            <br>
+            <a href = "https://arxiv.org/abs/2208.00344">Paper</a>
+            <br>
+          </div>
+        </article>
+
+        <article class="paper">
+          <small>[7]</small>
+          <div>
+            <papertitle>Student misconceptions of dynamic programming: a replication study</papertitle>
+            <br>
+            Michael Shindler, Natalia Pinpin, Mia Markovic, Frederick Reiber, Jee Hoon Kim, Giles Pierre Nunez Carlos, Mine Dogucu, Mark Hong, Michael Luu, Brian Anderson, Aaron Cote, Matthew Ferland, Palak Jain, Tyler LaBonte, <b>Leena Mathur</b>, Ryan Moreno, Ryan Sakuma
+            <br>
+            <em>Journal of Computer Science Education (CSE Vol. 32, No. 3, 2022)</em>
+            <br>
+            <a href="https://www.ics.uci.edu/~mikes/papers/Student_Misconceptions_Dynamic_Programming.pdf">Paper</a>
+          </div>
+        </article>
+
+        <article class="paper">
+          <small>[6]</small>
+          <div>
+            <papertitle>Affect-Aware Deep Belief Network Representations for Multimodal Unsupervised Deception Detection</papertitle>
+            <br>
+            <b>Leena Mathur</b> and Maja J Matarić
+            <br>
+            <em>IEEE International Conference on Automatic Face and Gesture Recognition (FG), 2021 <span style ="color:#8a22cf">[Long Oral]</span></em>
+            <br>
+            <a href="https://arxiv.org/abs/2108.07897">Paper</a>
+          </div>
+        </article>
+
+        <article class="paper">
+          <small>[5]</small>
+          <div>
+            <papertitle>Modeling User Empathy Elicited by a Robot Storyteller</papertitle>
+            <br>
+            <b>Leena Mathur*</b>, Micol Spitale*, Hao Xi, Jieyun Li, Maja J Matarić
+            <br>
+            <em>International Conference on Affective Computing and Intelligent Interaction (ACII), 2021 <span style ="color:#8a22cf">[Oral]</span></em>
+            <br>
+            <a href="https://arxiv.org/abs/2107.14345">Paper</a>
+          </div>
+        </article>
+
+        <article class="paper">
+          <small>[4]</small>
+          <div>
+            <papertitle>Speech Representations and Phoneme Classification for Preserving the Endangered Language of Ladin </papertitle>
+            <br>
+            Zane Durante*, <b>Leena Mathur*</b>, Eric Ye, Sichong Zhao, Tejas Ramdas, Khalil Iskarous
+            <br>
+            <em>Interspeech, Workshop on ML in Speech and Language Processing (Interspeech), 2021 </em>
+            <br>
+            <a href="https://arxiv.org/abs/2108.12531">Paper</a>
+          </div>
+        </article>
+
+        <article class="paper">
+          <small>[3]</small>
+          <div>
+            <papertitle>Unsupervised Audio-Visual Subspace Alignment for High-Stakes Deception Detection</papertitle>
+            <br>
+            <b>Leena Mathur</b> and Maja J Matarić
+            <br>
+            <em>IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP), 2021</em>
+            <br>
+            <a href="https://arxiv.org/abs/2102.03673">Paper</a>
+          </div>
+        </article>
+
+        <article class="paper">
+          <small>[2]</small>
+          <div>
+            <papertitle>Introducing Representations of Facial Affect in Automated Multimodal Deception Detection</papertitle>
+            <br>
+            <b>Leena Mathur</b> and Maja J Matarić
+            <br>
+            <em>ACM International Conference on Multimodal Interaction (ICMI), 2020 <span style ="color:#8a22cf">[Oral, Best Paper Award Nomination (1 of 8 papers)]</span> &#127942;</em>
+            <br>
+            <a href="https://arxiv.org/abs/2008.13369">Paper</a>
+          </div>
+        </article>
+
+        <article class="paper">
+          <small>[1]</small>
+          <div>
+            <papertitle>Month-Long, In-Home Socially Assistive Robot for Children with Diverse Needs</papertitle>
+            <br>
+            Caitlyn Clabaugh, Shomik Jain, Balasubramanian Thiagarajan, Zhonghao Shi, <b>Leena Mathur</b>, Kartik Mahajan, Gisele Ragusa, Maja J Matarić
+            <br>
+            <em>International Symposium on Experimental Robotics (ISER), 2018</em>
+            <br>
+            <a href="https://robotics.usc.edu/publications/media/uploads/pubs/pubdb_1043_6ca51fe2a89d4b86b17bc2819acf48ae.pdf">Paper</a>
+          </div>
+        </article>
 
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
           <tr>
             <td style="padding:20px 0px 0px 10px;width:100%;vertical-align:middle">
-              <heading><h4 id="teaching"></h4><b>Teaching</b></heading>
+              <h2 id="teaching">Teaching</h2>
             </td>
           </tr>
         </tbody></table>
@@ -402,7 +386,7 @@
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
           <tr>
             <td style="padding:20px 0px 0px 10px;width:100%;vertical-align:middle">
-              <heading><h4 id="experience"></h4><b>Work Experience</b></heading>
+              <h2 id="experience">Work Experience</h2>
             </td>
           </tr>
         </tbody></table>
@@ -462,7 +446,7 @@
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
           <tr>
             <td style="padding:20px 0px 0px 10px;width:100%;vertical-align:middle">
-              <heading><h4 id="education"></h4><b>Education</b></heading>
+              <h2 id="education">Education</h2>
             </td>
           </tr>
         </tbody></table>
@@ -499,7 +483,7 @@
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
           <tr>
             <td style="padding:20px 0px 0px 10px;width:100%;vertical-align:middle">
-              <heading><h4 id="outreach_service"></h4><b>Outreach & Professional Service</b></heading>
+              <h2 id="outreach_service">Outreach & Professional Service</h2>
             </td>
           </tr>
         </tbody></table>
@@ -508,9 +492,9 @@
 
           <b>Reviewing/Program Committee</b>
           <ul>
-            <li><b>NLP/ML/CV: </b>ICLR 2027, NeurIPS 2026, COLM 2026, ARR 2026, ECCV 2026 Workshops, ARR 2025, COLM 2025, NeurIPS 2025, COLM 2024</li>
-            <li><b>Robotics:</b>ICRA 2027, RA-L 2026, RSS 2025, ICRA 2025, IROS 2024, International Journal of Social Robotics 2023, 2025, 2026</li>
-            <li><b>Human-Machine Interaction and Affective Computing: </b>CHI 2027, IVA 2025, ACII 2024, ACM ICMI 2024, ICMI 2023, ACII 2023</li>
+            <li><b>NLP/ML/CV:</b> ICLR 2027, NeurIPS 2026, COLM 2026, ARR 2026, ECCV 2026 Workshops, ARR 2025, COLM 2025, NeurIPS 2025, COLM 2024</li>
+            <li><b>Robotics:</b> ICRA 2027, RA-L 2026, RSS 2025, ICRA 2025, IROS 2024, International Journal of Social Robotics 2023, 2025, 2026</li>
+            <li><b>Human-Machine Interaction and Affective Computing:</b> CHI 2027, IVA 2025, ACII 2024, ACM ICMI 2024, ICMI 2023, ACII 2023</li>
           </ul>
         </p>
         <p style="padding-left:10px;padding-right:20px"> 
@@ -545,7 +529,7 @@
        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
           <tr>
             <td style="padding:20px 0px 0px 10px;width:100%;vertical-align:middle">
-              <heading><h4 id="honors"></h4><b>Selected Honors</b></heading>
+              <h2 id="honors">Selected Honors</h2>
             </td>
           </tr>
         </tbody></table>
@@ -577,7 +561,7 @@
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
           <tr>
             <td style="padding:20px 0px 0px 10px;width:100%;vertical-align:middle">
-              <heading><h4 id="talks"></h4><b>Talks</b></heading>
+              <h2 id="talks">Talks</h2>
             </td>
           </tr>
         </tbody></table>
@@ -593,7 +577,7 @@
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
           <tr>
             <td style="padding:20px 0px 0px 10px;width:100%;vertical-align:middle">
-              <heading><h4 id="misc"></h4><b>Robots & Miscellaneous</b></heading>
+              <h2 id="misc">Robots & Miscellaneous</h2>
               <br>
             </td>
           </tr>
@@ -606,37 +590,37 @@
         <div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 10px; padding-left: 10px; padding-right: 10px;">
         <!-- Carter Pro-->
            <div style="text-align: center; flex: 1 1 auto; min-width: 120px; margin: 5px;">
-            <img src="data/robots/carter-pro.png" alt="QTrobot" style="width: 120px; height: 120px; object-fit: contain;">
+            <img src="data/robots/thumbnails/carter-pro.webp" alt="Carter Pro" style="width: 120px; height: 120px; object-fit: contain;">
             <p style="margin-top: 5px">Carter Pro<br> from <a href="https://www.robust.ai">Robust.AI</a></p>
           </div>
 
           <!-- Carter -->
            <div style="text-align: center; flex: 1 1 auto; min-width: 120px; margin: 5px;">
-            <img src="data/robots/carter.png" alt="QTrobot" style="width: 120px; height: 120px; object-fit: contain;">
+            <img src="data/robots/thumbnails/carter.webp" alt="Carter" style="width: 120px; height: 120px; object-fit: contain;">
             <p style="margin-top: 5px">Carter <br> from <a href="https://www.robust.ai">Robust.AI</a></p>
           </div>
 
           <!-- QTrobot -->
           <div style="text-align: center; flex: 1 1 auto; min-width: 120px; margin: 5px;">
-            <img src="data/robots/qt.png" alt="QTrobot" style="width: 120px; height: 120px; object-fit: contain;">
+            <img src="data/robots/thumbnails/qt.webp" alt="QTrobot" style="width: 120px; height: 120px; object-fit: contain;">
             <p style="margin-top: 5px">QTrobot <br> from <a href="https://luxai.com">LuxAI</a></p>
           </div>
         
           <!-- Nao -->
           <div style="text-align: center; flex: 1 1 auto; min-width: 120px; margin: 5px;">
-            <img src="data/robots/nao.png" alt="Nao" style="width: 120px; height: 120px; object-fit: contain;">
+            <img src="data/robots/thumbnails/nao.webp" alt="Nao" style="width: 120px; height: 120px; object-fit: contain;">
             <p style="margin-top: 5px">Nao <br> from <a href="https://corporate-internal-prod.aldebaran.com/en">Aldebaran</a>/<a href="https://us.softbankrobotics.com/nao">SoftBank</a></p>
           </div>
         
           <!-- Pepper -->
           <div style="text-align: center; flex: 1 1 auto; min-width: 120px; margin: 5px;">
-            <img src="data/robots/pepper.jpg" alt="Pepper" style="width: 120px; height: 120px; object-fit: contain;">
+            <img src="data/robots/thumbnails/pepper.webp" alt="Pepper" style="width: 120px; height: 120px; object-fit: contain;">
             <p style="margin-top: 5px">Pepper <br> from <a href="https://us.softbankrobotics.com/pepper">SoftBank</a></p>
           </div>
         
           <!-- Kiwi -->
           <div style="text-align: center; flex: 1 1 auto; min-width: 120px; margin: 5px;">
-            <img src="data/robots/kiwi.png" alt="Kiwi" style="width: 120px; height: 120px; object-fit: contain;">
+            <img src="data/robots/thumbnails/kiwi.webp" alt="Kiwi" style="width: 120px; height: 120px; object-fit: contain;">
             <p style="margin-top: 5px">Kiwi <br> from <a href="https://uscinteractionlab.web.app">USC</a></p>
           </div>
         </div>
@@ -666,7 +650,7 @@
             <td style="padding-right:30px">
               <br>
               <p style="text-align:right;font-size:x-small;">
-               <b>last updated on October 23, 2026</b><br>
+               <b>last updated on November 26, 2026</b><br>
                created by modifying this wonderful <a style="font-size:x-small;" href="https://github.com/jonbarron/website"> template</a> from <a style="font-size:x-small;" href="https://jonbarron.info"> Jon Barron</a>.
               </p>
             </td>

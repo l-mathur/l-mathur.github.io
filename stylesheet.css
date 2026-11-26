@@ -90,9 +90,14 @@ strong {
   font-size: 16px;
 }
 
-heading {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
+h2 {
+  display: inline-block;
+  margin: 0;
   font-size: 22px;
+}
+
+h2[id] {
+  margin-top: 1.33rem;
 }
 
 papertitle {
@@ -101,9 +106,47 @@ papertitle {
   font-weight: 700
 }
 
-name {
-  font-family: 'Lato', Verdana, Helvetica, sans-serif;
+h1 {
+  margin: 1rem 0 1.3rem;
   font-size: 38px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.section-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25em 1.25em;
+  margin: 0.2em 0 1em;
+}
+
+.section-links a {
+  white-space: nowrap;
+}
+
+.news-list {
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.news-list:focus-visible {
+  outline: 2px solid #1772d0;
+  outline-offset: 2px;
+}
+
+@media print {
+  .news-list {
+    max-height: none !important;
+    overflow: visible;
+  }
+}
+
+.paper {
+  display: grid;
+  grid-template-columns: max(3ch, 5%) minmax(0, 1fr);
+  align-items: baseline;
+  padding: 10px calc(20px + 5%) 10px 10px;
 }
 
 .one {
@@ -158,9 +201,15 @@ li {
     margin-left: 0 !important;
     margin-right: 0 !important;
   }
-  div[style*="margin-left:5%"] {
-    margin-left: 10px !important;
-    margin-right: 10px !important;
+  .news-list {
+    padding-left: 1.5rem !important;
+  }
+  .paper {
+    grid-template-columns: 3.5ch minmax(0, 1fr);
+    padding-inline: 10px;
+  }
+  .paper > div {
+    padding-inline: 0 !important;
   }
   table, tbody, tr, td {
     display: block !important;
@@ -175,7 +224,7 @@ li {
     width: 50% !important;
     max-width: 200px !important;
   }
-  name {
+  h1 {
     font-size: 28px;
   }
   body, td, th, tr, p, a {
@@ -184,8 +233,5 @@ li {
   .experience-item {
     flex-direction: column;
     text-align: center;
-  }
-  div[style*="margin-top:-2.55%"] {
-    margin-top: 0 !important;
   }
 }
